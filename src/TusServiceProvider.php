@@ -18,7 +18,7 @@ class TusServiceProvider extends PackageServiceProvider
         $package
             ->name('laravel-tus')
             ->hasConfigFile('tus')
-            ->hasRoute('tus')
+            //->hasRoute('tus')
             ->hasCommand(TusPruneExpiredUploadsCommand::class);
     }
 }
