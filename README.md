@@ -25,6 +25,43 @@ You can publish the config file with (optional):
 php artisan vendor:publish --tag="tus-config"
 ```
 
+### Dynamic Location header (tenant-aware)
+
+The Location header is resolved via a resolver you can override.
+
+- By default it uses KalynaSolutions\\Tus\\Support\\DefaultLocationResolver which builds the URL from the configured route name and optional TUS_URL.
+- Change the route name via config key `tus.route_name` (defaults to `tus.patch`).
+- Provide your own resolver via `tus.location_resolver` that implements `KalynaSolutions\\Tus\\Contracts\\LocationResolver`.
+
+Example custom resolver for tenancy:
+
+```php
+use KalynaSolutions\\Tus\\Contracts\\LocationResolver;
+
+class TenantLocationResolver implements LocationResolver
+{
+    public function resolve(string $id): string
+    {
+        $tenant = app('currentTenant');
+        return $tenant->route('tus.patch', $id); // or build any URL you need
+    }
+}
+```
+
+Then set in config/tus.php:
+
+```php
+'location_resolver' => TenantLocationResolver::class,
+'route_name' => 'tus.patch', // or your named route
+```
+
+Or via env:
+
+```env
+TUS_LOCATION_RESOLVER=App\\Support\\TenantLocationResolver
+TUS_ROUTE_NAME=tus.patch
+```
+
 ### Pruning expired uploads
 
 > Don\`t forget configure `upload_expiration` parameter in your config.

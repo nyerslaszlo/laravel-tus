@@ -22,6 +22,17 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Named route used for PATCH endpoint URL generation
+    |--------------------------------------------------------------------------
+    |
+    | Allows customizing which route name is used to generate the Location
+    | header. Defaults to 'tus.patch'. Consumers can change it if they
+    | mount the PATCH route under a different name or tenant scope.
+    */
+    'route_name' => env('TUS_ROUTE_NAME', 'tus.patch'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Default endpoint path
     |--------------------------------------------------------------------------
     */
@@ -33,6 +44,18 @@ return [
     |--------------------------------------------------------------------------
     */
     'middleware' => ['web'],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Location resolver class
+    |--------------------------------------------------------------------------
+    |
+    | You can provide a class that implements
+    | KalynaSolutions\Tus\Contracts\LocationResolver to customize how the
+    | Location header is built (e.g., tenant-aware URLs). If null, the
+    | package uses the built-in DefaultLocationResolver.
+    */
+    'location_resolver' => env('TUS_LOCATION_RESOLVER'),
 
     /*
     |--------------------------------------------------------------------------

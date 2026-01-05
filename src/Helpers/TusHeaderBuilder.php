@@ -5,6 +5,7 @@ namespace KalynaSolutions\Tus\Helpers;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Support\Facades\Date;
 use KalynaSolutions\Tus\Facades\Tus;
+use KalynaSolutions\Tus\Contracts\LocationResolver;
 
 class TusHeaderBuilder implements Arrayable
 {
@@ -72,9 +73,8 @@ class TusHeaderBuilder implements Arrayable
      */
     public function location(string $id): static
     {
-        $this->headers['Location'] = config('tus.url')
-            ? config('tus.url').route('tus.patch', $id, false)
-            : route('tus.patch', $id);
+        $resolver = app(LocationResolver::class);
+        $this->headers['Location'] = $resolver->resolve($id);
 
         return $this;
     }
