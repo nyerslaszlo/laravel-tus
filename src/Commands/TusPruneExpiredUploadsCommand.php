@@ -1,9 +1,9 @@
 <?php
 
-namespace KalynaSolutions\Tus\Commands;
+namespace ArthurPatriot\Tus\Commands;
 
+use ArthurPatriot\Tus\Facades\Tus;
 use Illuminate\Console\Command;
-use KalynaSolutions\Tus\Facades\Tus;
 
 class TusPruneExpiredUploadsCommand extends Command
 {

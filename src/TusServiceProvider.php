@@ -1,12 +1,12 @@
 <?php
 
-namespace KalynaSolutions\Tus;
+namespace ArthurPatriot\Tus;
 
-use KalynaSolutions\Tus\Commands\TusPruneExpiredUploadsCommand;
-use KalynaSolutions\Tus\Contracts\LocationResolver;
-use KalynaSolutions\Tus\Support\DefaultLocationResolver;
+use ArthurPatriot\Tus\Commands\TusPruneExpiredUploadsCommand;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
+use ArthurPatriot\Tus\Contracts\LocationResolver;
+use ArthurPatriot\Tus\Support\DefaultLocationResolver;
 
 class TusServiceProvider extends PackageServiceProvider
 {

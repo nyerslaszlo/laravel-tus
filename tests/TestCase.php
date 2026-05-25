@@ -1,9 +1,9 @@
 <?php
 
-namespace KalynaSolutions\Tus\Tests;
+namespace ArthurPatriot\Tus\Tests;
 
+use ArthurPatriot\Tus\TusServiceProvider;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use KalynaSolutions\Tus\TusServiceProvider;
 use Orchestra\Testbench\TestCase as Orchestra;
 
 class TestCase extends Orchestra
@@ -12,9 +12,9 @@ class TestCase extends Orchestra
     {
         parent::setUp();
 
-        // Factory::guessFactoryNamesUsing(
-        //     fn (string $modelName) => 'KalynaSolutions\\Tus\\Database\\Factories\\'.class_basename($modelName).'Factory'
-        // );
+        Factory::guessFactoryNamesUsing(
+            fn (string $modelName) => 'ArthurPatriot\\Tus\\Database\\Factories\\'.class_basename($modelName).'Factory'
+        );
     }
 
     protected function getPackageProviders($app)
@@ -29,8 +29,9 @@ class TestCase extends Orchestra
         config()->set('database.default', 'testing');
 
         /*
-        $migration = include __DIR__.'/../database/migrations/create_laravel-tus_table.php.stub';
-        $migration->up();
-        */
+         foreach (\Illuminate\Support\Facades\File::allFiles(__DIR__ . '/../database/migrations') as $migration) {
+            (include $migration->getRealPath())->up();
+         }
+         */
     }
 }

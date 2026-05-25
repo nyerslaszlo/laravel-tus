@@ -1,11 +1,11 @@
 <?php
 
-namespace KalynaSolutions\Tus\Helpers;
+namespace ArthurPatriot\Tus\Helpers;
 
+use ArthurPatriot\Tus\Facades\Tus;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Support\Facades\Date;
-use KalynaSolutions\Tus\Facades\Tus;
-use KalynaSolutions\Tus\Contracts\LocationResolver;
+use ArthurPatriot\Tus\Contracts\LocationResolver
 
 class TusHeaderBuilder implements Arrayable
 {

@@ -1,5 +1,5 @@
 <?php
 
-use KalynaSolutions\Tus\Tests\TestCase;
+use ArthurPatriot\Tus\Tests\TestCase;
 
 uses(TestCase::class)->in(__DIR__);
