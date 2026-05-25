@@ -1,8 +1,8 @@
 <?php
 
-namespace KalynaSolutions\Tus\Support;
+namespace ArthurPatriot\Tus\Support;
 
-use KalynaSolutions\Tus\Contracts\LocationResolver;
+use ArthurPatriot\Tus\Contracts\LocationResolver;
 
 class DefaultLocationResolver implements LocationResolver
 {

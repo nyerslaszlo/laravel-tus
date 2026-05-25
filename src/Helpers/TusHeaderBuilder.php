@@ -2,10 +2,10 @@
 
 namespace ArthurPatriot\Tus\Helpers;
 
+use ArthurPatriot\Tus\Contracts\LocationResolver;
 use ArthurPatriot\Tus\Facades\Tus;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Support\Facades\Date;
-use ArthurPatriot\Tus\Contracts\LocationResolver
 
 class TusHeaderBuilder implements Arrayable
 {

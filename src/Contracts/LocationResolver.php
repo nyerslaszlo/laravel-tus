@@ -1,6 +1,6 @@
 <?php
 
-namespace KalynaSolutions\Tus\Contracts;
+namespace ArthurPatriot\Tus\Contracts;
 
 interface LocationResolver
 {
